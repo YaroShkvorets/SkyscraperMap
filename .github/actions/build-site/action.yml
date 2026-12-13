@@ -26,7 +26,6 @@ runs:
         - name: Refresh data and build
           shell: bash
           env:
-              CITY: ${{ vars.CITY }}
               BASE_PATH: ${{ inputs.base_path }}
           run: |
               pnpm ingest

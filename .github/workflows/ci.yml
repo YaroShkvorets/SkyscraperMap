@@ -5,6 +5,9 @@ on:
 permissions:
     contents: read
 
+env:
+    CITY: ${{ vars.CITY }}
+
 jobs:
     check:
         runs-on: ubuntu-latest
