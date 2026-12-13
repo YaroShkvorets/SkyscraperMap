@@ -1,0 +1,29 @@
+{
+    "id": "ottawa",
+    "name": "Ottawa",
+    "region": "Ottawa–Gatineau",
+    "locales": [
+        "en-CA",
+        "fr-CA"
+    ],
+    "center": [
+        -75.7056,
+        45.4173
+    ],
+    "zoom": 15.5,
+    "pitch": 60,
+    "bearing": -25,
+    "bounds": [
+        [
+            -75.95,
+            45.21
+        ],
+        [
+            -75.4,
+            45.532
+        ]
+    ],
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "tiles": "https://tiles.openfreemap.org/planet",
+    "extract": "https://download.bbbike.org/osm/bbbike/Ottawa/Ottawa.osm.pbf"
+}

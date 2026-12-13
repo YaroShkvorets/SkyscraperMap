@@ -1,0 +1,11 @@
+# Architecture
+
+One static site per city. The browser loads city.json and developments.geojson once, plus the public OpenFreeMap style and vector tiles.
+
+1. Both the Vite build and scripts/ingest.ts use scripts/city.ts. The city directory sets the ID. Coordinates are longitude first.
+2. Ingestion downloads a BBBike PBF with curl and checks the timestamp and bounding box. Osmium filters lifecycle tags, construction sites and cranes, then assembles polygon geometry including holes. The importer keeps crane points and polygons for buildings and sites. It skips unclosed building ways and point-only buildings.
+3. scripts/classify.ts gives construction precedence over proposals. Each feature keeps its OSM type/id and tags. Heights are metres, or 3.1 m per level plus tagged roof height, or 9 m when unknown. Parts use min_height or building:min_level as their base. The importer replaces the generated GeoJSON only after checking for empty or duplicate output.
+4. MapLibre uses one development source with extrusion, fill and circle layers. The height slider applies to buildings. The separate OpenFreeMap building layer excludes matching OSM way IDs (tile ID = way ID × 10). Relations, changed footprints and mismatched snapshot dates can still overlap. Existing building details come from tile attributes only.
+5. SvelteKit prerenders the site. Vite copies the configured snapshot and MapLibre worker modules into static assets. Restart after refreshing data. GitHub Pages deployment and scheduling are future work.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Extracts via [BBBike](https://download.bbbike.org/osm/bbbike/).

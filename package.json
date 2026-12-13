@@ -1,0 +1,19 @@
+{
+    "name": "skyscrapermap",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@9.15.5",
+    "scripts": {
+        "check": "node scripts/check-cities.ts && pnpm -r --if-present check",
+        "lint": "biome check .",
+        "format": "biome check --write .",
+        "dev": "pnpm --filter @skyscrapermap/web dev",
+        "build": "pnpm --filter @skyscrapermap/web build",
+        "ingest": "node scripts/ingest.ts",
+        "test": "node --test scripts/*.test.ts"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.8",
+        "playwright-core": "^1.66.0"
+    }
+}

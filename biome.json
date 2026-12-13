@@ -1,0 +1,76 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": ["**", "!**/pnpm-lock.yaml", "!**/*.geojson"]
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 160
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "trailingCommas": "all"
+        }
+    },
+    "linter": {
+        "rules": {
+            "preset": "recommended",
+            "style": {
+                "noNonNullAssertion": "off",
+                "noDescendingSpecificity": "off"
+            },
+            "complexity": {
+                "noImportantStyles": "off"
+            },
+            "suspicious": {
+                "noDocumentCookie": "off"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["**/*.svelte"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noUnusedVariables": "off",
+                        "noUnusedImports": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["apps/web/src/app.html"],
+            "linter": {
+                "rules": {
+                    "a11y": {
+                        "useValidLang": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["cities/**"],
+            "formatter": {
+                "enabled": false
+            }
+        }
+    ],
+    "html": {
+        "formatter": {
+            "indentScriptAndStyle": true
+        }
+    },
+    "markdown": {
+        "formatter": {
+            "enabled": false
+        }
+    }
+}
