@@ -1,0 +1,52 @@
+name: Deploy
+on:
+    push:
+        branches: [main]
+    schedule:
+        - cron: "17 8 * * *"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: pages
+    cancel-in-progress: false
+
+env:
+    CITY: ${{ vars.CITY }}
+
+jobs:
+    site:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+            pages: read
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: actions/configure-pages@v6
+              id: pages
+            - uses: ./.github/actions/build-site
+              with:
+                  base_path: ${{ steps.pages.outputs.base_path }}
+            - uses: actions/upload-pages-artifact@v5
+              with:
+                  path: apps/web/build
+
+    deploy-site:
+        needs: site
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - uses: actions/deploy-pages@v5
+              id: deployment

@@ -1,0 +1,21 @@
+name: CI
+on:
+    pull_request:
+
+permissions:
+    contents: read
+
+env:
+    CITY: ${{ vars.CITY }}
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/build-site
+              with:
+                  base_path: /${{ github.event.repository.name }}

@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.svelte-kit/
+build/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+cities/*/developments.geojson
+data/
+apps/web/static/

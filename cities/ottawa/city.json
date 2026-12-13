@@ -1,0 +1,37 @@
+{
+    "id": "ottawa",
+    "name": "Ottawa",
+    "region": "Ottawa–Gatineau",
+    "locales": [
+        "en-CA",
+        "fr-CA"
+    ],
+    "center": [
+        -75.709607,
+        45.422056
+    ],
+    "zoom": 16.01,
+    "pitch": 80,
+    "bearing": 94.6,
+    "bounds": [
+        [
+            -75.95,
+            45.21
+        ],
+        [
+            -75.4,
+            45.532
+        ]
+    ],
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "tiles": "https://tiles.openfreemap.org/planet",
+    "extract": "https://download.bbbike.org/osm/bbbike/Ottawa/Ottawa.osm.pbf",
+    "aerial": {
+        "year": 2022,
+        "tiles": "https://maps.ottawa.ca/arcgis/rest/services/Basemap_Imagery_2022/MapServer/tile/{z}/{y}/{x}",
+        "zoomOffset": -9,
+        "minzoom": 9,
+        "maxzoom": 21,
+        "attribution": "© City of Ottawa 2022"
+    }
+}

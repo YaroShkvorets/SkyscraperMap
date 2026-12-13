@@ -1,0 +1,53 @@
+name: Build static map
+description: Validate the app, refresh the city snapshot and build the Pages site.
+inputs:
+    base_path:
+        description: URL path without a trailing slash
+        required: true
+runs:
+    using: composite
+    steps:
+        - uses: pnpm/action-setup@v6
+        - uses: actions/setup-node@v7
+          with:
+              node-version-file: .nvmrc
+              cache: pnpm
+        - shell: bash
+          run: |
+              pnpm install --frozen-lockfile
+              pnpm lint
+              pnpm test
+        - name: Install Osmium
+          shell: bash
+          run: |
+              curl --retry 3 -fsSL https://micro.mamba.pm/api/micromamba/linux-64/2.3.3 | tar -xj -C "$RUNNER_TEMP" bin/micromamba
+              "$RUNNER_TEMP/bin/micromamba" create -y -q -r "$RUNNER_TEMP/mamba" -p "$RUNNER_TEMP/tools" -c conda-forge osmium-tool=1.19
+              echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+        - name: Identify upstream extract
+          id: extract
+          shell: bash
+          run: node scripts/extract-cache.ts >> "$GITHUB_OUTPUT"
+        - uses: actions/cache@v6
+          id: osm
+          if: steps.extract.outputs.cacheable == 'true'
+          with:
+              path: ${{ steps.extract.outputs.path }}
+              key: ${{ steps.extract.outputs.key }}
+        - name: Refresh data and build
+          shell: bash
+          env:
+              CACHE_HIT: ${{ steps.osm.outputs.cache-hit }}
+              BASE_PATH: ${{ inputs.base_path }}
+          run: |
+              if [[ "$CACHE_HIT" == "true" ]]; then
+                pnpm ingest --cached
+              else
+                pnpm ingest
+              fi
+              pnpm check
+              pnpm build
+              for file in index.html city.json developments.geojson maplibre-gl-worker.mjs; do
+                test -s "apps/web/build/$file" || { echo "::error::Empty or missing $file"; exit 1; }
+              done
+              # MapLibre ships an empty shared module when the worker is self-contained.
+              test -f apps/web/build/maplibre-gl-shared.mjs
