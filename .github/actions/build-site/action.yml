@@ -31,6 +31,8 @@ runs:
               pnpm ingest
               pnpm check
               pnpm build
-              for file in index.html city.json developments.geojson maplibre-gl-worker.mjs maplibre-gl-shared.mjs; do
-                test -s "apps/web/build/$file"
+              for file in index.html city.json developments.geojson maplibre-gl-worker.mjs; do
+                test -s "apps/web/build/$file" || { echo "::error::Empty or missing $file"; exit 1; }
               done
+              # MapLibre ships an empty shared module when the worker is self-contained.
+              test -f apps/web/build/maplibre-gl-shared.mjs
