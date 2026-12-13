@@ -15,3 +15,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 Light and Dark share the same vector style. Dark changes the paint colours in place. An optional city.json aerial entry adds a dated raster layer below the development features. Set tiles, year, attribution, minzoom, maxzoom and zoomOffset. The offset converts Web Mercator zoom to the provider's tile level. Switching maps keeps the camera, selection and filters. Photographs are flat and the 3D volumes still come from OSM.
 
 On building or building:part polygons, construction=renovation, construction=reconstruction or renovation=yes takes precedence over new construction. Preserve the mapped footprint and use the same height and base calculations. A renovation tag alone does not identify a building.
+
+## Extract cache
+
+The shared action checks the provider's HTTP headers. The cache key includes city ID, extract URL, ETag and Last-Modified when available. Only exact matches reuse a PBF. If both validators are absent the workflow downloads the file without caching it. Every run processes the raw extract again so classifier changes apply immediately.

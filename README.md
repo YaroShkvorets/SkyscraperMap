@@ -28,8 +28,8 @@ Set CITY to select the same city for import and build. To start another city, co
 
 Choose **GitHub Actions** under Settings → Pages. The optional repository variable `CITY` selects a city directory. Without it the first city directory is used.
 
-- [CI](.github/workflows/ci.yml) checks pull requests, including a fresh OSM import and a build under the repository path.
+- [CI](.github/workflows/ci.yml) checks pull requests, including an OSM import using the current extract and a build under the repository path.
 - [Deploy](.github/workflows/deploy.yml) runs on pushes to main, daily at 08:17 UTC, or from Actions → Deploy → Run workflow on main. It uses the base path reported by Pages.
 - Both use the [shared build](.github/actions/build-site/action.yml). A failed import or build stops publication and leaves the previous site in place. Rerun a failed job after a temporary download outage.
 
-Only apps/web/build is published. Generated snapshots stay out of Git.
+Only apps/web/build is published. Actions caches the raw PBF by upstream version and regenerates GeoJSON on each run. Generated snapshots stay out of Git.
