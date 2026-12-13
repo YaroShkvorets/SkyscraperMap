@@ -1,5 +1,9 @@
 export const i18n = {
     en: {
+        basemap: 'Basemap',
+        light: 'Light',
+        dark: 'Dark',
+        aerial: 'Aerial',
         title: 'Skyline',
         today: 'Today',
         building: 'In progress',
@@ -25,6 +29,10 @@ export const i18n = {
         source: 'View on OpenStreetMap',
     },
     fr: {
+        basemap: 'Fond de carte',
+        light: 'Clair',
+        dark: 'Sombre',
+        aerial: 'Vue aérienne',
         title: 'Panorama',
         today: 'Actuel',
         building: 'En cours',

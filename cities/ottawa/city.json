@@ -25,5 +25,13 @@
     ],
     "style": "https://tiles.openfreemap.org/styles/positron",
     "tiles": "https://tiles.openfreemap.org/planet",
-    "extract": "https://download.bbbike.org/osm/bbbike/Ottawa/Ottawa.osm.pbf"
+    "extract": "https://download.bbbike.org/osm/bbbike/Ottawa/Ottawa.osm.pbf",
+    "aerial": {
+        "year": 2022,
+        "tiles": "https://maps.ottawa.ca/arcgis/rest/services/Basemap_Imagery_2022/MapServer/tile/{z}/{y}/{x}",
+        "zoomOffset": -9,
+        "minzoom": 9,
+        "maxzoom": 21,
+        "attribution": "© City of Ottawa 2022"
+    }
 }

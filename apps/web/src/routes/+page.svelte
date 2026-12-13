@@ -1,8 +1,12 @@
 <script lang="ts">
     import type { Map as CityMap } from 'maplibre-gl';
     import { onMount } from 'svelte';
+    import { type Basemap, basemaps, tileRequest } from '#lib/basemaps.ts';
     import { i18n } from '#lib/i18n.ts';
 
+    let switchBase: ((next: Basemap) => void) | undefined = $state();
+    let background = $state<Basemap>('light');
+    let aerialYear = $state<number>();
     const base = '.';
     let minimum = $state(0);
     let omitted: number[] = [];
@@ -68,7 +72,7 @@
             const { center, zoom, pitch, bearing } = city;
             const camera = { center, zoom, pitch, bearing };
             gl.setWorkerUrl(new URL('./maplibre-gl-worker.mjs', location.href).href);
-            map = new gl.Map({ container, style: city.style, ...camera, maxBounds: city.bounds });
+            map = new gl.Map({ container, transformRequest: tileRequest(city.aerial), style: city.style, ...camera, maxBounds: city.bounds });
             reset = () => {
                 map.easeTo(camera);
                 selected = undefined;
@@ -76,13 +80,15 @@
             map.addControl(new gl.NavigationControl({ visualizePitch: true }), 'bottom-right');
             map.on('error', (e) => {
                 console.error(e.error);
-                if (!map.isStyleLoaded()) message = 'error';
+                if (!switchBase && !map.isStyleLoaded()) message = 'error';
             });
             map.on('load', () => {
                 for (const layer of map.getStyle().layers) {
                     if (layer.type === 'symbol' && /shield|highway-number/i.test(layer.id)) map.setLayerZoomRange(layer.id, layer.minzoom ?? 0, 14);
                     if ('source-layer' in layer && layer['source-layer'] === 'building') map.setLayoutProperty(layer.id, 'visibility', 'none');
                 }
+                aerialYear = city.aerial?.year;
+                switchBase = basemaps(map, city.aerial);
                 const label = map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
                 map.addSource('buildings', { type: 'vector', url: city.tiles });
                 map.addSource('development', {
@@ -164,6 +170,13 @@
 <div class="map" bind:this={container} role="region" aria-label={t.map}></div>
 <header>
     <div class="row"><strong>{region || 'SkyscraperMap'}</strong><button onclick={()=>{lang=lang==='en'?'fr':'en';document.documentElement.lang=lang+'-CA'}}>{t.language}</button></div>
+    <label class="row base">{t.basemap}
+        <select disabled={!switchBase} value={background} onchange={(e)=>{background=e.currentTarget.value as Basemap; switchBase?.(background)}}>
+            <option value="light">{t.light}</option>
+            <option value="dark">{t.dark}</option>
+            {#if aerialYear}<option value="aerial">{t.aerial} · {aerialYear}</option>{/if}
+        </select>
+    </label>
     <nav aria-label={t.title}>
         {#each stages as stage}
             <button aria-pressed={stageChoice===stage} onclick={()=>preset(stage)}>{t[stage]}</button>
@@ -201,6 +214,8 @@ button:hover,a{color:#2454af}
 i{display:block;width:12px;height:12px;border-radius:3px}
 .filters [aria-pressed=false]{opacity:.55;text-decoration:line-through}
 small{color:#536679}
+.base{margin-top:6px}
+select{font:inherit;font-weight:600;background:white;color:inherit;border:1px solid #ccd6df;border-radius:7px;padding:5px 9px;min-width:54%}
 nav{display:flex;border-radius:9px;background:#edf2f8;padding:3px;margin-top:10px}
 nav button{flex:1;justify-content:center;font-weight:600;font-size:12px;border-radius:7px}
 nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #14294319;color:#2454af}

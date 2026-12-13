@@ -1,6 +1,6 @@
 # Roadmap
 
-Phase 1 runs locally. The [coverage report](../cities/ottawa/coverage.md) describes the first snapshot. The map supports bilingual details, status and height filters, and three skyline presets.
+Phase 1 runs locally. The [coverage report](../cities/ottawa/coverage.md) describes the first snapshot. The map supports bilingual details, status and height filters, and three skyline presets, light and dark maps, and optional aerial imagery.
 
 | Next | Acceptance check |
 |---|---|

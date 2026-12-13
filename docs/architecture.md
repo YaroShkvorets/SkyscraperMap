@@ -9,3 +9,7 @@ One static site per city. The browser loads city.json and developments.geojson o
 5. SvelteKit prerenders the site. Vite copies the configured snapshot and MapLibre worker modules into static assets. Restart after refreshing data. GitHub Pages deployment and scheduling are future work.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Extracts via [BBBike](https://download.bbbike.org/osm/bbbike/).
+
+## Basemaps
+
+Light and Dark share the same vector style. Dark changes the paint colours in place. An optional city.json aerial entry adds a dated raster layer below the development features. Set tiles, year, attribution, minzoom, maxzoom and zoomOffset. The offset converts Web Mercator zoom to the provider's tile level. Switching maps keeps the camera, selection and filters. Photographs are flat and the 3D volumes still come from OSM.

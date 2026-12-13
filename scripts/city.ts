@@ -26,5 +26,11 @@ export function loadCity(root: string, requested?: string) {
     point(sw);
     point(ne);
     for (const i of [0, 1]) assert(sw[i] < ne[i] && sw[i] <= city.center[i] && city.center[i] <= ne[i], 'Check bounds and centre');
+    if (city.aerial) {
+        const { year, tiles, minzoom, maxzoom, zoomOffset, attribution } = city.aerial;
+        assert(new URL(tiles).protocol === 'https:' && ['{z}', '{x}', '{y}'].every((token) => tiles.includes(token)));
+        assert([year, minzoom, maxzoom, zoomOffset].every(Number.isInteger) && minzoom + zoomOffset >= 0 && maxzoom >= minzoom);
+        assert(typeof attribution === 'string' && attribution.trim());
+    }
     return city;
 }
