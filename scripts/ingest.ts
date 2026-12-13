@@ -27,6 +27,7 @@ osm(
     'proposed:building',
     'proposed:building:part',
     'construction',
+    'renovation=yes',
     'proposed',
     'landuse=construction',
     'man_made=crane',

@@ -22,3 +22,18 @@ test('sites, cranes and roads', () => {
     assert.equal(classify({ man_made: 'crane' })?.kind, 'crane');
     assert.equal(classify({ landuse: 'construction', construction: 'road' }), undefined);
 });
+test('renovation tags supersede new construction and preserve dimensions', () => {
+    for (const tags of [{ construction: 'renovation' }, { construction: 'reconstruction' }, { renovation: 'yes' }]) {
+        const info = classify({ building: 'public', height: '42', min_height: '6', ...tags });
+        assert.equal(info?.status, 'renovation');
+        assert.equal(info?.height, 42);
+        assert.equal(info?.base, 6);
+        assert.equal(classify(tags), undefined);
+    }
+    const part = classify({ 'building:part': 'office', renovation: 'yes', 'building:levels': '10' });
+    assert.equal(part?.kind, 'part');
+    assert.equal(part?.status, 'renovation');
+    assert.equal(part?.height, 31);
+    assert.equal(classify({ building: 'yes', renovation: 'no' }), undefined);
+    assert.equal(classify({ highway: 'construction', construction: 'reconstruction' }), undefined);
+});

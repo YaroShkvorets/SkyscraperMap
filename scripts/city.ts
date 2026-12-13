@@ -19,7 +19,7 @@ export function loadCity(root: string, requested?: string) {
     assert.equal(Intl.getCanonicalLocales(city.locales).length, city.locales.length);
     for (const field of ['style', 'tiles', 'extract']) assert.equal(new URL(city[field]).protocol, 'https:');
     for (const field of ['zoom', 'pitch', 'bearing']) assert(Number.isFinite(city[field]), field);
-    assert(city.zoom >= 0 && city.zoom <= 24 && city.pitch >= 0 && city.pitch <= 85);
+    assert(city.zoom >= 0 && city.zoom <= 24 && city.pitch >= 0 && city.pitch <= 89);
     point(city.center);
     assert(Array.isArray(city.bounds) && city.bounds.length === 2);
     const [sw, ne] = city.bounds;

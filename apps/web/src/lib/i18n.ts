@@ -1,5 +1,7 @@
 export const i18n = {
     en: {
+        filters: 'Map filters',
+        features: 'Mapped features',
         basemap: 'Basemap',
         light: 'Light',
         dark: 'Dark',
@@ -13,6 +15,7 @@ export const i18n = {
         fromLevels: 'From floors',
         existing: 'Existing',
         construction: 'Under construction',
+        renovation: 'Under renovation',
         proposed: 'Proposed',
         site: 'Construction sites',
         crane: 'Cranes',
@@ -29,6 +32,8 @@ export const i18n = {
         source: 'View on OpenStreetMap',
     },
     fr: {
+        filters: 'Filtres de la carte',
+        features: 'Éléments cartographiés',
         basemap: 'Fond de carte',
         light: 'Clair',
         dark: 'Sombre',
@@ -42,6 +47,7 @@ export const i18n = {
         fromLevels: 'Selon les étages',
         existing: 'Existants',
         construction: 'En construction',
+        renovation: 'En rénovation',
         proposed: 'Proposés',
         site: 'Chantiers',
         crane: 'Grues',

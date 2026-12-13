@@ -32,10 +32,22 @@ export function basemaps(map: CityMap, aerial?: Aerial) {
         map.addSource('aerial', { type: 'raster', tiles: [tiles], tileSize: 256, minzoom, maxzoom, attribution });
         map.addLayer({ id: 'aerial', type: 'raster', source: 'aerial', layout: { visibility: 'none' } }, layers.find((l) => l.type === 'symbol')?.id);
     }
+    function sky(dark: boolean) {
+        const horizon = dark ? '#354c62' : '#edf3f6';
+        map.setSky({
+            'sky-color': dark ? '#0f1d32' : '#87b8e2',
+            'horizon-color': horizon,
+            'fog-color': horizon,
+            'sky-horizon-blend': 0.45,
+            'horizon-fog-blend': 0.04,
+        });
+    }
+    sky(false);
     let current: Basemap = 'light';
     return (next: Basemap) => {
         if (next === current) return;
         if (next === 'dark' || current === 'dark') {
+            sky(next === 'dark');
             for (const change of changes) map.setPaintProperty(change.id, change.property, next === 'dark' ? change.dark : change.light);
             map.setPaintProperty('existing', 'fill-extrusion-color', next === 'dark' ? '#687d94' : '#a8b1bc');
         }
