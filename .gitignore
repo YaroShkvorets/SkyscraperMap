@@ -8,5 +8,6 @@ dist/
 !.env.example
 .DS_Store
 cities/*/developments.geojson
+cities/*/review/
 data/
 apps/web/static/
